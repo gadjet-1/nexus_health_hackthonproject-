@@ -537,7 +537,7 @@ function App() {
         <header className="topbar">
           <button className="icon-button menu-button" onClick={() => setSidebarOpen(true)}><Menu size={20}/></button>
           <nav className="topnav">
-            <button onClick={()=>setShowApp(false)}>Home</button>
+            <button onClick={() => window.location.assign('/')}>Home</button>
             <button className={page==='Executive Overview'?'active':''} onClick={()=>setPage('Executive Overview')}>Dashboards</button>
             <button onClick={()=>setPage('Correlation Analysis')}>Analytics</button>
             <button onClick={()=>setPage('Data Explorer')}>Data</button>
