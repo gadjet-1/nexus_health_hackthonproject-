@@ -304,7 +304,7 @@ function Logo({ compact = false }: { compact?: boolean }) {
 }
 
 function App() {
-  const [showApp, setShowApp] = useState(true)
+  const [showApp, setShowApp] = useState(() => window.location.pathname !== '/')
   const [page, setPage] = useState<Page>('Executive Overview')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarSearch, setSidebarSearch] = useState('')
@@ -537,7 +537,7 @@ function App() {
         <header className="topbar">
           <button className="icon-button menu-button" onClick={() => setSidebarOpen(true)}><Menu size={20}/></button>
           <nav className="topnav">
-            <button onClick={()=>setPage('Executive Overview')}>Home</button>
+            <button onClick={()=>setShowApp(false)}>Home</button>
             <button className={page==='Executive Overview'?'active':''} onClick={()=>setPage('Executive Overview')}>Dashboards</button>
             <button onClick={()=>setPage('Correlation Analysis')}>Analytics</button>
             <button onClick={()=>setPage('Data Explorer')}>Data</button>
@@ -600,8 +600,8 @@ function App() {
 function Landing({ onLaunch }: { onLaunch: () => void }) {
   return (
     <div className="landing">
-      <header className="landing-nav"><Logo/><button className="primary-button" onClick={onLaunch}>Open dashboard</button></header>
-      <main className="landing-section"><div className="section-heading"><div><span>Healthcare reference data</span><h1>NexusFlow</h1></div><p>Explore connected health-system records, transparent comparisons, and clear data-coverage limits.</p></div><button className="primary-button" onClick={onLaunch}>Open dashboard <ArrowUpRight size={16}/></button></main>
+      <button className="primary-button" onClick={onLaunch}>Enter Platform</button>
+      <button className="primary-button" onClick={onLaunch}>Enter Platform <ArrowUpRight size={16}/></button>
     </div>
   )
 }
